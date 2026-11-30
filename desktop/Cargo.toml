@@ -1,0 +1,29 @@
+[package]
+name = "texworks-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "texWorks desktop — real-time LaTeX editor with live PDF and Gemini AI, native Rust, no Node."
+license = "MIT"
+repository = ""
+
+[[bin]]
+name = "texworks"
+path = "src/main.rs"
+
+[dependencies]
+# HTTP client for the Gemini API (rustls, blocking; no OpenSSL/system TLS needed).
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Embed the built web frontend into the single binary.
+include_dir = "0.7"
+# Open the UI in the user's default browser.
+open = "5"
+
+# Small, fast single binary.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

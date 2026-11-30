@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="description" content="Real-time LaTeX editor with live PDF preview and Gemini AI." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="texWorks" />
+    <title>texWorks — LaTeX</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div class="brand">
+        <span class="logo">∑</span>
+        <span class="name">texWorks</span>
+        <span class="mode" id="modeBadge"></span>
+      </div>
+      <div class="actions">
+        <span class="status" id="status">idle</span>
+        <button id="recompile" title="Recompile now (Ctrl+S)">Compile</button>
+        <button id="aiToggle" class="icon-btn" title="Gemini AI" aria-label="Open Gemini AI sidebar">
+          <span aria-hidden="true">✦</span> AI
+        </button>
+      </div>
+    </header>
+
+    <main id="layout">
+      <section id="editorPane" class="pane">
+        <div id="editor"></div>
+      </section>
+
+      <div id="splitter" title="Drag to resize"></div>
+
+      <section id="pdfPane" class="pane">
+        <div id="pdfToolbar">
+          <button id="zoomOut" class="icon-btn" title="Zoom out">−</button>
+          <span id="zoomLevel">100%</span>
+          <button id="zoomIn" class="icon-btn" title="Zoom in">+</button>
+          <button id="zoomFit" class="icon-btn" title="Fit width">Fit</button>
+          <span class="spacer"></span>
+          <a id="downloadPdf" class="icon-btn" download="document.pdf" title="Download PDF" hidden>⤓ PDF</a>
+        </div>
+        <div id="pdfScroll"><div id="pdfPages"></div></div>
+        <pre id="latexLog" hidden></pre>
+      </section>
+
+      <aside id="sidebar" hidden aria-label="Gemini AI">
+        <div class="sidebar-head">
+          <strong>✦ Gemini AI</strong>
+          <button id="aiClose" class="icon-btn" title="Close" aria-label="Close">×</button>
+        </div>
+        <div class="sidebar-body" id="aiBody"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
